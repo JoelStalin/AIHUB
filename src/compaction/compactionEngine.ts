@@ -7,9 +7,17 @@ export type ToolOffloadResult = {
 };
 
 export class CompactionEngine {
-  constructor(private readonly previewChars: number = 280) {}
+  private readonly previewChars: number;
+
+  constructor(previewChars: number = 280) {
+    this.previewChars = previewChars;
+  }
 
   microcompact(messages: string[], maxItems: number): string[] {
+    if (maxItems <= 0) {
+      return [];
+    }
+
     if (messages.length <= maxItems) {
       return messages;
     }

@@ -1,4 +1,4 @@
-import { PromptTracker, type PromptEpic } from "../core/promptTracker";
+import { PromptTracker, type PromptEpic } from "../core/promptTracker.ts";
 
 export type DashboardState = {
   overallProgress: number;
@@ -6,12 +6,17 @@ export type DashboardState = {
 };
 
 export class DashboardModel {
-  constructor(private readonly tracker: PromptTracker = new PromptTracker()) {}
+  private readonly tracker: PromptTracker;
+
+  constructor(tracker: PromptTracker = new PromptTracker()) {
+    this.tracker = tracker;
+  }
 
   build(epics: PromptEpic[], tokensBaseline: number, tokensOptimized: number): DashboardState {
     const overallProgress = this.tracker.progress(epics);
-    const tokenSavingsRatio =
-      tokensBaseline > 0 ? Number((1 - tokensOptimized / tokensBaseline).toFixed(4)) : 0;
+    const rawSavings = tokensBaseline > 0 ? 1 - tokensOptimized / tokensBaseline : 0;
+    const clampedSavings = Math.min(1, Math.max(0, rawSavings));
+    const tokenSavingsRatio = Number(clampedSavings.toFixed(4));
 
     return {
       overallProgress,

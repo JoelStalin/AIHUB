@@ -1,10 +1,10 @@
-import { CompactionEngine } from "./compaction/compactionEngine";
+import { CompactionEngine } from "./compaction/compactionEngine.ts";
 import {
   ContextPacketBuilder,
   type BudgetConfig,
-} from "./core/contextPacketBuilder";
-import { PromptTracker } from "./core/promptTracker";
-import { ConsistencyHintService } from "./precedents/consistencyHintService";
+} from "./core/contextPacketBuilder.ts";
+import { PromptTracker } from "./core/promptTracker.ts";
+import { ConsistencyHintService } from "./precedents/consistencyHintService.ts";
 
 export type ExtensionServices = {
   contextPacketBuilder: ContextPacketBuilder;

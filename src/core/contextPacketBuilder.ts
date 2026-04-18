@@ -1,4 +1,4 @@
-import { CompactionEngine } from "../compaction/compactionEngine";
+import { CompactionEngine } from "../compaction/compactionEngine.ts";
 
 export type BudgetConfig = {
   pendingTasks: number;
@@ -16,15 +16,21 @@ export type ContextInput = {
 
 export type ContextPacket = {
   blocks: ContextInput;
-  budgetTotal: number;
-  budgetUsed: number;
+  itemBudgetTotal: number;
+  itemBudgetUsed: number;
 };
 
 export class ContextPacketBuilder {
+  private readonly budget: BudgetConfig;
+  private readonly compactionEngine: CompactionEngine;
+
   constructor(
-    private readonly budget: BudgetConfig,
-    private readonly compactionEngine: CompactionEngine = new CompactionEngine(),
-  ) {}
+    budget: BudgetConfig,
+    compactionEngine: CompactionEngine = new CompactionEngine(),
+  ) {
+    this.budget = budget;
+    this.compactionEngine = compactionEngine;
+  }
 
   build(input: ContextInput): ContextPacket {
     const blocks: ContextInput = {
@@ -37,7 +43,7 @@ export class ContextPacketBuilder {
       ),
     };
 
-    const budgetUsed =
+    const itemBudgetUsed =
       blocks.pendingTasks.length +
       blocks.memoryFacts.length +
       blocks.precedentHints.length +
@@ -45,12 +51,12 @@ export class ContextPacketBuilder {
 
     return {
       blocks,
-      budgetTotal:
+      itemBudgetTotal:
         this.budget.pendingTasks +
         this.budget.memoryFacts +
         this.budget.precedentHints +
         this.budget.conversationDelta,
-      budgetUsed,
+      itemBudgetUsed,
     };
   }
 

@@ -9,7 +9,11 @@ export interface AgentAdapter {
 }
 
 export class StubAgentAdapter implements AgentAdapter {
-  constructor(private readonly sourceAgent: CapturedConversation["sourceAgent"]) {}
+  private readonly sourceAgent: CapturedConversation["sourceAgent"];
+
+  constructor(sourceAgent: CapturedConversation["sourceAgent"]) {
+    this.sourceAgent = sourceAgent;
+  }
 
   async capture(): Promise<CapturedConversation> {
     return {
