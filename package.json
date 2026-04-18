@@ -1,0 +1,21 @@
+{
+  "name": "aihub",
+  "version": "1.0.0",
+  "description": "Agent Continuity Hub - local-first context and memory orchestration for AI agents",
+  "main": "src/extension.ts",
+  "scripts": {
+    "test": "node --experimental-strip-types --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoelStalin/AIHUB.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JoelStalin/AIHUB/issues"
+  },
+  "homepage": "https://github.com/JoelStalin/AIHUB#readme"
+}
